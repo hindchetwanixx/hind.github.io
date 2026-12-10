@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Hind — Hind Chetwani</title>
+  <meta name="description" content="GTM, Growth & Product Marketing Strategist — Explore Hind Chetwani's career milestones across Google Cloud, GrowthSchool, USDC Global, KCLAS, and Presteege." />
+
+  <!-- Open Graph & Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="About Hind — Hind Chetwani" />
+  <meta property="og:description" content="GTM, Growth & Product Marketing Strategist. Scroll to explore the story behind every sticker." />
+  <meta property="og:image" content="./assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Hind — Hind Chetwani" />
+  <meta name="twitter:description" content="GTM, Growth & Product Marketing Strategist. Scroll to explore the story behind every sticker." />
+  <meta name="twitter:image" content="./assets/og-preview.jpg" />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #9fc0cb;
+      color: rgba(248, 249, 247, 0.96);
+      -webkit-font-smoothing: antialiased;
+      font-family: "Google Sans", "Google Sans Text", "DM Sans", sans-serif;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: "Poppins", sans-serif;
+      letter-spacing: -0.015em;
+    }
+    .fixed-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #9fc0cb;
+      z-index: 0;
+    }
+    #heroSvg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+      image-rendering: high-quality;
+      shape-rendering: geometricPrecision;
+    }
+
+    /* Soft right-side atmospheric scrim for effortless readability with zero black boxes */
+    .editorial-scrim {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 450ms ease;
+      background: linear-gradient(
+        90deg,
+        rgba(14, 20, 24, 0) 0%,
+        rgba(14, 20, 24, 0.08) 38%,
+        rgba(14, 20, 24, 0.44) 64%,
+        rgba(14, 20, 24, 0.58) 100%
+      );
+    }
+    @media (max-width: 719px) {
+      .editorial-scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(14, 20, 24, 0) 0%,
+          rgba(14, 20, 24, 0.14) 36%,
+          rgba(14, 20, 24, 0.60) 72%,
+          rgba(14, 20, 24, 0.74) 100%
+        );
+      }
+    }
+
+    /* Fixed top-right dark charcoal utility group */
+    .utility-group {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(24, 27, 30, 0.88);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(10, 14, 18, 0.28);
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+    .util-btn:hover {
+      background: rgba(34, 38, 43, 0.96);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .util-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+    }
+    .util-pill {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      gap: 7px;
+    }
+    .util-pill.is-open {
+      background: #f5dfb8;
+      color: #14171a;
+      border-color: #ffffff;
+    }
+
+    /* Resume Modal */
+    .resume-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      background: rgba(12, 16, 20, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 20px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+    .resume-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .resume-sheet {
+      width: 100%;
+      max-width: 780px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      background: #ffffff;
+      color: #181b1f;
+      border-radius: 16px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+      padding: 32px 36px;
+      transform: translateY(10px) scale(0.985);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .resume-backdrop.is-open .resume-sheet {
+      transform: translateY(0) scale(1);
+    }
+    .resume-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .resume-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #111418; }
+    .resume-header p { margin: 4px 0 0; font-size: 12px; color: #475569; }
+    .resume-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-download {
+      display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 9999px;
+      font-size: 12px; font-weight: 500; background: #0f172a; color: #ffffff; text-decoration: none;
+    }
+    .btn-download:hover { background: #334155; }
+    .btn-close {
+      padding: 7px 14px; border-radius: 9999px; font-size: 12px; font-weight: 500;
+      background: #f1f5f9; color: #1e293b; border: 0; cursor: pointer; font-family: inherit;
+    }
+    .btn-close:hover { background: #e2e8f0; }
+    .resume-sec { margin-bottom: 20px; }
+    .resume-sec:last-child { margin-bottom: 0; }
+    .resume-sec h2 {
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+      color: #64748b; padding-bottom: 5px; margin: 0 0 10px; border-bottom: 1px solid #e2e8f0;
+    }
+    .resume-sec p { margin: 0; font-size: 13px; line-height: 1.65; color: #334155; }
+    .resume-role { margin-bottom: 16px; }
+    .resume-role:last-child { margin-bottom: 0; }
+    .resume-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .resume-row h3 { margin: 0; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .resume-date { font-size: 12px; font-weight: 500; color: #64748b; }
+    .resume-sub { font-size: 12px; font-style: italic; color: #475569; margin: 2px 0 8px; }
+    .resume-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: #334155; }
+    .resume-list li { margin-bottom: 5px; }
+    @media (max-width: 640px) { .resume-sheet { padding: 22px 18px; } }
+
+    /* Continuous flowing editorial timeline */
+    .timeline-flow { position: relative; z-index: 10; width: 100%; }
+    .timeline-section { height: 100vh; position: relative; display: flex; align-items: center; }
+    .hero-section { justify-content: center; align-items: flex-end; padding-bottom: 48px; }
+    .hero-inner { text-align: center; padding: 0 24px; }
+    .hero-title { margin: 0 0 14px; font-size: clamp(38px, 6vw, 60px); font-weight: 500; color: #ffffff; }
+    .hero-scroll { display: flex; flex-direction: column; align-items: center; gap: 8px; color: rgba(255,255,255,0.92); }
+    .hero-scroll span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.35em; font-weight: 500; }
+    .hero-scroll-line { width: 1px; height: 32px; background: rgba(255,255,255,0.75); animation: pulseLine 2s ease-in-out infinite; }
+    @keyframes pulseLine { 0%,100% { opacity: 0.9; } 50% { opacity: 0.3; } }
+
+    .editorial-hairline {
+      position: absolute;
+      top: 146vh;
+      bottom: 46vh;
+      left: 48%;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 6%, rgba(255,255,255,0.28) 94%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+    .chapter-entry {
+      position: relative;
+      margin-left: 48%;
+      padding-left: 28px;
+      padding-right: 68px;
+      max-width: 500px;
+      transition: opacity 360ms ease, transform 360ms ease;
+    }
+    .timeline-node {
+      position: absolute;
+      left: -4.5px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: rgba(246, 232, 206, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      transition: transform 280ms ease, background-color 280ms ease, box-shadow 280ms ease;
+    }
+    .chapter-entry.is-active .timeline-node {
+      background: #f5dfb8;
+      border-color: #ffffff;
+      transform: scale(1.25);
+      box-shadow: 0 0 14px rgba(245, 223, 184, 0.85);
+    }
+    .timeline-date {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: rgba(245, 223, 184, 0.92);
+      font-variant-numeric: tabular-nums;
+    }
+    .chapter-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .sticker-badge {
+      width: 34px; height: 34px; border-radius: 9px; background: #ffffff; padding: 3px;
+      box-shadow: 0 4px 14px rgba(10, 15, 20, 0.28); flex-shrink: 0; object-fit: contain;
+    }
+    .chapter-title { margin: 0; font-size: clamp(22px, 2.4vw, 27px); font-weight: 600; color: #ffffff; line-height: 1.25; }
+    .chapter-sub { font-size: 14px; font-weight: 500; margin-bottom: 14px; color: rgba(235, 240, 242, 0.82); }
+    .chapter-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: rgba(244, 246, 247, 0.92); }
+    .chapter-bullets li { display: flex; align-items: flex-start; gap: 8px; }
+    .chapter-bullets .dot { color: rgba(245, 223, 184, 0.88); }
+    .editorial-text-shadow { text-shadow: 0 1px 12px rgba(10, 15, 20, 0.58); }
+
+    @media (max-width: 719px) {
+      .timeline-section:not(.hero-section) { align-items: flex-end; padding-bottom: 10vh; }
+      .editorial-hairline { left: 28px; }
+      .chapter-entry { margin-left: 28px; padding-left: 24px; padding-right: 48px; max-width: calc(100vw - 44px); }
+    }
+
+    /* Right-edge Dotted Timeline Indicator (circular dots) */
+    .dot-rail {
+      position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+      z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 10px 6px;
+    }
+    .dot-rail::before {
+      content: ""; position: absolute; top: 14px; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: 1px; background: rgba(255, 255, 255, 0.22); pointer-events: none;
+    }
+    .rail-dot-btn {
+      position: relative; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+      background: transparent; border: none; padding: 0; cursor: pointer;
+    }
+    .rail-dot-circle {
+      width: 7px; height: 7px; border-radius: 9999px; background: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.35); transition: transform 240ms ease, background-color 240ms ease, box-shadow 240ms ease;
+    }
+    .rail-dot-btn:hover .rail-dot-circle { transform: scale(1.45); background: rgba(255, 255, 255, 0.92); }
+    .rail-dot-btn.is-active .rail-dot-circle {
+      width: 9px; height: 9px; background: #f5dfb8; border-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(245, 223, 184, 0.24), 0 0 12px rgba(245, 223, 184, 0.78);
+    }
+    .rail-dot-tooltip {
+      position: absolute; right: 26px; white-space: nowrap; font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: rgba(248, 249, 247, 0.95); text-shadow: 0 1px 8px rgba(10, 15, 20, 0.8);
+      opacity: 0; transform: translateX(4px); pointer-events: none; transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .rail-dot-btn:hover .rail-dot-tooltip, .rail-dot-btn.is-active .rail-dot-tooltip { opacity: 0.92; transform: translateX(0); }
+    @media (max-width: 719px) { .rail-dot-tooltip { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-entry, .timeline-node, .rail-dot-circle, .editorial-scrim, .resume-backdrop, .resume-sheet { transition: none !important; }
+    }
+  
+    /* Rotation Canvas Stage (sits cleanly over static portrait during the 3-scroll 310° turn into Works) */
+    #rotCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    /* Top-left docked Works title */
+    .works-dock-title {
+      position: fixed;
+      top: 22px;
+      left: 32px;
+      z-index: 32;
+      pointer-events: none;
+      opacity: 0;
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(10, 15, 20, 0.45);
+      will-change: opacity, transform;
+    }
+
+    /* 3-scroll (300vh) character rotation runway after Presteege */
+    .rotation-runway {
+      position: relative;
+      height: 300vh;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* Sticky Horizontal Works Stage (340vh vertical wrapper) */
+    .works-wrapper {
+      position: relative;
+      height: 420vh;
+      z-index: 20;
+    }
+    .works-sticky {
+      position: fixed;
+      inset: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .works-panel {
+      position: relative;
+      width: 56vw;
+      min-width: 520px;
+      max-width: 860px;
+      height: 100vh;
+      background: rgba(20, 22, 24, 0.96);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      pointer-events: auto;
+      transform: translate3d(100%, 0, 0);
+      will-change: transform;
+      font-family: "Google Sans", "Google Sans Text", "DM Sans", sans-serif;
+    }
+    @media (max-width: 820px) {
+      .works-panel {
+        width: 100vw;
+        min-width: 0;
+        max-width: none;
+      }
+    }
+    .works-track-viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .works-track {
+      display: flex;
+      align-items: stretch;
+      gap: 64px;
+      padding: 0 64px 0 56px;
+      will-change: transform;
+    }
+    @media (max-width: 640px) {
+      .works-track {
+        gap: 40px;
+        padding: 0 36px 0 32px;
+      }
+    }
+    .works-col {
+      flex-shrink: 0;
+      width: min(440px, 78vw);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 0 28px;
+    }
+    .works-num {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .works-cat-title {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+    .works-cat-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      margin: 0 0 28px;
+    }
+    .works-preview {
+      width: 100%;
+      height: 136px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+    }
+    .works-rows {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .works-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .works-row span:last-child {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .works-col-footer {
+      padding-top: 28px;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .works-bottom-bar {
+      padding: 14px 56px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    @media (max-width: 640px) {
+      .works-bottom-bar { padding: 14px 32px 24px; }
+    }
+    .works-progress-track {
+      flex: 1;
+      max-width: 240px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    .works-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #f5dfb8;
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .works-keep-scrolling {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      transition: opacity 220ms ease;
+    }
+
+  
+    /* Sleek dark accordion dropdowns inside Works categories */
+    .works-col {
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+    .works-accordion {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .works-accordion:first-child {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .works-accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 0;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
+      user-select: none;
+      transition: color 180ms ease;
+    }
+    .works-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+    .works-accordion summary:hover {
+      color: #f5dfb8;
+    }
+    .works-chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: rgba(255, 255, 255, 0.55);
+      transition: transform 220ms ease, color 180ms ease;
+    }
+    .works-accordion[open] .works-chevron {
+      transform: rotate(180deg);
+      color: #f5dfb8;
+    }
+    .works-accordion-body {
+      padding: 0 0 18px 0;
+    }
+    .works-accordion-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: rgba(235, 239, 242, 0.84);
+    }
+    .works-accordion-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .works-accordion-list .wdot {
+      color: #f5dfb8;
+      flex-shrink: 0;
+      line-height: 1.55;
+    }
+
+  
+    /* Animated Analog Film Grain (~12fps subtle jitter, zero JS overhead, never blocks input) */
+    .analog-film-grain {
+      position: fixed;
+      inset: -10%;
+      width: 120vw;
+      height: 120vh;
+      z-index: 33;
+      pointer-events: none;
+      opacity: 0.085;
+      mix-blend-mode: overlay;
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      will-change: transform;
+      animation: analogGrainJitter 0.5s steps(6, end) infinite;
+    }
+    @keyframes analogGrainJitter {
+      0%   { transform: translate3d(0, 0, 0); }
+      17%  { transform: translate3d(-2.5%, -1.8%, 0); }
+      33%  { transform: translate3d(1.9%, -2.7%, 0); }
+      50%  { transform: translate3d(-1.4%, 2.4%, 0); }
+      67%  { transform: translate3d(2.6%, 1.2%, 0); }
+      83%  { transform: translate3d(-2.1%, 0.8%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .analog-film-grain {
+        animation: none !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="fixed-stage" id="fixedStage">
+    <svg id="heroSvg" viewBox="0 0 1152 864" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="leftEyeClip">
+          <path d="M 465 313 C 477 299, 493 295, 505 296 C 519 297, 531 307, 537 322 C 525 331, 510 335, 495 334 C 481 333, 470 325, 465 313 Z" />
+        </clipPath>
+        <clipPath id="rightEyeClip">
+          <path d="M 610 321 C 617 305, 629 296, 644 295 C 659 295, 671 302, 679 313 C 672 325, 661 333, 646 334 C 631 335, 618 330, 610 321 Z" />
+        </clipPath>
+        <linearGradient id="lidShadowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#22130d" stop-opacity="0.42" />
+          <stop offset="28%" stop-color="#351f16" stop-opacity="0.14" />
+          <stop offset="56%" stop-color="#351f16" stop-opacity="0" />
+          <stop offset="100%" stop-color="#3a2319" stop-opacity="0.10" />
+        </linearGradient>
+        <radialGradient id="bokehHoleGrad" cx="576" cy="432" r="960" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#000000" stop-opacity="1" />
+          <stop offset="48%" stop-color="#000000" stop-opacity="1" />
+          <stop offset="80%" stop-color="#ffffff" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+        </radialGradient>
+        <mask id="bokehInvertMask">
+          <rect x="0" y="0" width="1152" height="864" fill="white" />
+          <rect x="0" y="0" width="1152" height="864" fill="url(#bokehHoleGrad)" />
+        </mask>
+        <g id="characterScene">
+          <image href="./assets/portrait-hd.jpg" x="0" y="0" width="1152" height="864" preserveAspectRatio="xMidYMid slice" />
+          <image href="./assets/sclera-left.png" x="460" y="290" width="84" height="52" />
+          <g clip-path="url(#leftEyeClip)">
+            <g class="leftIris" transform="translate(485, 316)">
+              <image href="./assets/iris.png" x="-17" y="-17" width="34" height="34" />
+            </g>
+            <rect x="460" y="290" width="84" height="52" fill="url(#lidShadowGrad)" />
+          </g>
+          <image href="./assets/sclera-right.png" x="604" y="290" width="84" height="52" />
+          <g clip-path="url(#rightEyeClip)">
+            <g class="rightIris" transform="translate(627, 315)">
+              <image href="./assets/iris.png" x="-17" y="-17" width="34" height="34" />
+            </g>
+            <rect x="604" y="290" width="84" height="52" fill="url(#lidShadowGrad)" />
+          </g>
+        </g>
+      </defs>
+      <use href="#characterScene" />
+      <g id="bokehLayer" mask="url(#bokehInvertMask)" opacity="0">
+        <image href="./assets/portrait-bokeh.jpg" x="0" y="0" width="1152" height="864" preserveAspectRatio="xMidYMid slice" />
+      </g>
+    </svg>
+  </div>
+
+  
+  <canvas id="rotCanvas" aria-hidden="true"></canvas>
+  <div id="worksDockTitle" class="works-dock-title">Works</div>
+
+  <div id="editorialScrim" class="editorial-scrim"></div>
+
+  <!-- Fixed Top-Right Utility Group -->
+  <div class="utility-group" role="navigation" aria-label="Quick links">
+    <a href="https://www.linkedin.com/in/hind-chetwani/" target="_blank" rel="noopener noreferrer" class="util-btn util-circle" title="LinkedIn — Hind Chetwani" aria-label="LinkedIn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+      </svg>
+    </a>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hindchetwani07@gmail.com" target="_blank" rel="noopener noreferrer" class="util-btn util-circle" title="Email hindchetwani07@gmail.com in Gmail" aria-label="Email via Gmail">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+    </a>
+    <button id="resumeToggleBtn" type="button" class="util-btn util-pill" aria-expanded="false" aria-controls="resumeBackdrop">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span>Resume</span>
+    </button>
+  </div>
+
+  <!-- Attached Resume Toggle Modal -->
+  <div id="resumeBackdrop" class="resume-backdrop" role="dialog" aria-modal="true" aria-labelledby="resumeHeading">
+    <div class="resume-sheet">
+      <div class="resume-header">
+        <div>
+          <h1 id="resumeHeading">HIND CHETWANI</h1>
+          <p>Mumbai &amp; Bengaluru, India &nbsp;|&nbsp; hindchetwani07@gmail.com &nbsp;|&nbsp; linkedin.com/in/hind-chetwani</p>
+        </div>
+        <div class="resume-actions">
+          <a href="./Hind_Chetwani_Resume.pdf" download="Hind_Chetwani_Resume.pdf" class="btn-download">Download PDF</a>
+          <button id="resumeCloseBtn" type="button" class="btn-close">Close</button>
+        </div>
+      </div>
+
+      <section class="resume-sec">
+        <h2>Professional Summary</h2>
+        <p>Results-driven GTM, Growth &amp; Marketing Strategist with <strong>3+ years</strong> of experience scaling revenue, enterprise adoption, and multi-channel acquisition across Google and GrowthSchool (Peak XV-backed). Proven track record managing <strong>$2.18M–$3.52M</strong> budgets, generating <strong>$1.11B</strong> in pipeline (<strong>$2.4M</strong> deal value), scaling products from <strong>₹0 to ₹1 Cr ARR in 8 months</strong>, and deploying AI-powered workflows across <strong>100K+ businesses</strong>. Combines commercial acumen, data analytics, and cross-functional leadership to drive measurable business growth.</p>
+      </section>
+
+      <section class="resume-sec">
+        <h2>Professional Experience</h2>
+        <div class="resume-role">
+          <div class="resume-row"><h3>Google</h3><span class="resume-date">Apr 2025 – Present</span></div>
+          <div class="resume-row resume-sub"><span>Marketing &amp; GTM Strategy Apprentice (Google Cloud)</span><span>Mumbai, India</span></div>
+          <ul class="resume-list">
+            <li><strong>GTM Strategy &amp; Product Positioning:</strong> Drove Cloud solution adoption for top enterprise accounts (boAt, Swiggy, Jio), generating <strong>$120K</strong> incremental ADV, <strong>+140.3%</strong> pipeline expansion, and <strong>+83.6%</strong> deal value.</li>
+            <li><strong>Budget Governance &amp; Integrated Campaigns:</strong> Managed a <strong>$2.18M</strong> baseline budget (<strong>$3.52M</strong> total program spend) and 4 agencies across 22 enterprise showcases; lifted account activation by 24% and earned 4x Google Peer Bonuses.</li>
+            <li><strong>Demand Generation &amp; Pipeline Velocity:</strong> Audited funnels across 800+ enterprise accounts and established outbound sprint playbooks, driving <strong>$1.11B</strong> in pipeline (<strong>$2.4M</strong> total value), +119.4% qualified leads, and +88.1% QSOs.</li>
+            <li><strong>AI-Driven Growth &amp; Scaled Intelligence:</strong> Built automated research workflows (Gemini, Vertex AI, n8n) across 100K+ businesses; scaled executive acquisition campaigns reaching 300K+ CXOs at a 4.8% CTR.</li>
+          </ul>
+        </div>
+        <div class="resume-role">
+          <div class="resume-row"><h3>GROWTHSCHOOL (Peak XV &amp; Owl Ventures)</h3><span class="resume-date">Oct 2022 – Apr 2024</span></div>
+          <div class="resume-row resume-sub"><span>Founder's Office – Performance Growth &amp; Product Marketing</span><span>Bengaluru, India</span></div>
+          <ul class="resume-list">
+            <li><strong>Product-Led Growth (PLG) &amp; Commercial Scaling:</strong> Led 0-to-1 go-to-market execution for a new product line, defining ICP personas, core positioning, and acquisition loops to scale revenue from <strong>₹0 to ₹1 Cr ARR ($120K+)</strong> in 8 months.</li>
+            <li><strong>CRO &amp; Growth Experimentation:</strong> Designed and deployed <strong>20+</strong> structured A/B tests across onboarding funnels, landing page copy, and pricing architectures, lifting trial-to-paid conversion by <strong>+35%</strong> and onboarding completion by <strong>~20%</strong>.</li>
+            <li><strong>Partnership Ecosystem &amp; Attribution:</strong> Built and managed a <strong>200+</strong> creator and affiliate distribution engine driving <strong>40%+</strong> of total revenue; built weekly cohort attribution models to optimize partner ROAS and steer spend toward high-LTV channels.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-sec">
+        <h2>Skills &amp; Core Competencies</h2>
+        <ul class="resume-list">
+          <li><strong>Product Marketing:</strong> GTM Strategy, Value Proposition &amp; Messaging, Product Positioning, Customer Persona Mapping (ICP), Competitive Intelligence, Sales Enablement, Product Launch Management, CXO Advisory.</li>
+          <li><strong>Growth &amp; Experimentation:</strong> Conversion Rate Optimization (CRO), A/B Testing, Multi-Touch Attribution, Funnel Diagnostics, User Acquisition &amp; Retention, Cohort LTV/CAC Analysis, Paid Ads (Search, YouTube, PMax).</li>
+          <li><strong>Tools &amp; Technical Stack:</strong> Gemini, Vertex AI, Google Analytics 4 (GA4), SQL/BigQuery basics, Zapier, n8n, Cursor, HubSpot, Excel/Sheets Modeling, Figma (Briefing).</li>
+        </ul>
+      </section>
+
+      <section class="resume-sec">
+        <h2>Education &amp; Credentials</h2>
+        <div class="resume-row"><h3>Kumaraguru College of Liberal Arts and Science</h3><span class="resume-date">2019 – 2022</span></div>
+        <div class="resume-row resume-sub"><span>Bachelor of Commerce (B.Com with NIIT Certification)</span><span style="font-style:normal;font-weight:600;color:#334155;">CGPA: 8.3 / 10</span></div>
+        <ul class="resume-list">
+          <li><strong>Honors &amp; Recognition:</strong> Awarded 4x Google Peer Bonuses (Cloud XFN Impact); Gandhian Scholarship (Top Academic Rank); President, CII Yuva.</li>
+          <li><strong>Certifications:</strong> Google Cloud Agentic AI Technical Series (2026) | Google Skillshop (Search, Video &amp; AI-Powered Ads) | Google Project Management Professional | DeepLearning.AI Prompt Engineering for Developers.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <nav id="dotRail" class="dot-rail" aria-label="Career milestone timeline"></nav>
+
+  <main class="timeline-flow" id="timelineFlow">
+    <div class="editorial-hairline" aria-hidden="true"></div>
+    <section class="timeline-section hero-section" data-index="0">
+      <div class="hero-inner editorial-text-shadow">
+        <h1 class="hero-title font-heading">About Hind</h1>
+        <div class="hero-scroll">
+          <span>Scroll</span>
+          <div class="hero-scroll-line"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3-Scroll (300vh) Angular 310° Character Rotation Runway after Presteege -->
+  <div id="rotationRunway" class="rotation-runway" aria-label="Character rotation transition"></div>
+
+  <!-- Sticky Horizontal Works Stage (340vh vertical scroll wrapper) -->
+  <section id="worksWrapper" class="works-wrapper" aria-label="Works showcase">
+    <div class="works-sticky">
+      <div id="worksPanel" class="works-panel">
+        <div class="works-track-viewport">
+          <div id="worksTrack" class="works-track">
+            <div class="works-col">
+              <div>
+                <div class="works-num">01</div>
+                <h2 class="works-cat-title">Growth</h2>
+                <p class="works-cat-sub">Campaign &amp; Growth Strategy</p>
+
+                <div class="works-accordions">
+                  <details class="works-accordion" open>
+                    <summary>
+                      <span>Agents of Change</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span>Shifted brand perception of enterprise cloud infrastructure by highlighting customer changemakers.</span></li>
+                        <li><span class="wdot">•</span><span>Co-produced a podcast series with boAt, InVideo, and Pocket FM and scripted a graphic novel on agentic campus workflows.</span></li>
+                        <li><span class="wdot">•</span><span>Authored on-page SEO metadata for the campaign microsite, maintaining strict character limits to optimize search rankings.</span></li>
+                        <li><span class="wdot">•</span><span>Managed post-event lead processing and qualification to accelerate follow-ups for enterprise chancellors and CXO attendees.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>All About Music</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span>Hosted 250+ music executives, label heads, and creators at Grand Hyatt Mumbai.</span></li>
+                        <li><span class="wdot">•</span><span>Target-marketed generative media and Veo 3 tools, achieving a +22% lift in creative user trials and tracking a $30M pipeline.</span></li>
+                        <li><span class="wdot">•</span><span>Coordinated the mainstage launch of boAt Crest AI on Google Cloud, showcasing Gemini Live voice translation.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="works-col-footer">Growth · Campaign &amp; Growth Strategy</div>
+            </div>
+
+            <div class="works-col">
+              <div>
+                <div class="works-num">02</div>
+                <h2 class="works-cat-title">Product</h2>
+                <p class="works-cat-sub">Product positioning, customer problem mapping, use cases, and communicating deep-tech business value.</p>
+
+                <div class="works-accordions">
+                  <details class="works-accordion" open>
+                    <summary>
+                      <span>Gemini &amp; Gemini Enterprise — AI Product Marketing</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> Translated deep AI capabilities (including Carbon, Omni, and Argon model variations) into targeted enterprise use cases and pricing frameworks.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">PMM Execution:</strong> Developed localized value propositions and narrative frameworks to communicate the ROI of enterprise-grade generative AI platforms to non-technical business buyers.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">AI Fluency in Action:</strong> Utilized LLM APIs to draft, refine, and localize customer-facing GTM launch assets at scale, reducing copy production loops.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>AI Agents Live — Agentic AI Use Cases</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> Demystified the "Agentic AI" shift for enterprise decision-makers.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">PMM Execution:</strong> Mapped complex agentic workflows to real-world business problems, producing clear, high-impact product positioning sheets and executive briefings.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Ecosystem Support:</strong> Positioned joint agentic solutions co-developed with key technology partners including Databricks, Datadog, and AMD.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>VCCircle Finserv Summit — Financial Services &amp; Technology</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> Industry vertical marketing focusing on digital transformation and zero-click banking in financial services.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">GTM Alignment:</strong> Coordinated specialized technology messaging mapped to the strategic priorities of prominent financial institutions including Bajaj Finserv, Axis Direct, and Citi Bank.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="works-col-footer">Product · Positioning &amp; Deep-Tech Value</div>
+            </div>
+
+            <div class="works-col">
+              <div>
+                <div class="works-num">03</div>
+                <h2 class="works-cat-title">GTM</h2>
+                <p class="works-cat-sub">Product adoption, multi-market activation, sales enablement, and tech ecosystem strategy.</p>
+
+                <div class="works-accordions">
+                  <details class="works-accordion" open>
+                    <summary>
+                      <span>Build with AI for Startups — Multi-Market GTM</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> Drove rapid developer and founder adoption of Google Cloud's AI suite across 6 major technology hubs.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Execution:</strong> Designed the campaign ideation, messaging hooks, and localized market playbooks to make AI experimentation highly relevant to early-stage founders.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Collaboration:</strong> Partnered with regional startup accelerator ecosystems, including DevX, to fuel multi-city registration and event funnel pipelines.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>Leaders Connect — Enterprise Audience Strategy</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> High-touch regional engagement targeting CTOs, CIOs, and CXOs across Mumbai, Delhi, and Bengaluru.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Scale &amp; Enablement:</strong> Supported the end-to-end strategy to engage approximately 350 senior technology leaders per city.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Partner Alignment:</strong> Coordinated joint value propositions and co-marketing deliverables with strategic partners including NetApp, Wiz, and Google Maps.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>Spark AI Creativity Summit 2026 — Creative GTM</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> Established Google Cloud's title partnership at India's premier creative technology summit.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Execution:</strong> Owned the end-to-end marketing coordination to position Google's AI suite as the core platform for the creative and media industries.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>Consulting &amp; Platform Partnerships</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Mission:</strong> Scaled co-marketing and joint GTM positioning with Tier-1 consulting and technology partners.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Execution:</strong> Streamlined communication assets and collaborative campaigns alongside leading global consulting firms, including Deloitte, McKinsey, BCG, and PwC.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="works-col-footer">GTM · Multi-Market Activation &amp; Ecosystems</div>
+            </div>
+
+            <div class="works-col">
+              <div>
+                <div class="works-num">04</div>
+                <h2 class="works-cat-title">Side Projects &amp; Independent Work</h2>
+                <p class="works-cat-sub">Self-initiated experiments demonstrating hands-on technical curiosity and audience development.</p>
+
+                <div class="works-accordions">
+                  <details class="works-accordion" open>
+                    <summary>
+                      <span>Personal Brand: LinkedIn — Organic Audience Building</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Scale:</strong> Autonomously built an organic professional audience of 8,000+ followers.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Growth Mechanics:</strong> Experimented with high-converting hooks, visual carousel storytelling, and post formats covering AI pipelines, modern GTM tactics, and consumer psychology.</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">Insights:</strong> Developed a repeatable, data-backed organic content distribution strategy, generating consistent monthly reach and inbound networking opportunities.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="works-accordion">
+                    <summary>
+                      <span>Independent Exploration — Consumer &amp; Brand Strategy</span>
+                      <svg class="works-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </summary>
+                    <div class="works-accordion-body">
+                      <ul class="works-accordion-list">
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">The Project:</strong> Analysed consumer psychology, pricing elasticity, and cultural distribution networks of prominent D2C brands (such as boAt).</span></li>
+                        <li><span class="wdot">•</span><span><strong style="color:#ffffff;font-weight:500;">AI Integration:</strong> Built a custom no-code scraper to monitor consumer sentiment across public forums, running the scraped text through an LLM synthesis engine to map brand perception gaps.</span></li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="works-col-footer">Side Projects · Experiments &amp; Audience</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="works-bottom-bar">
+          <div class="works-progress-track">
+            <div id="worksProgressFill" class="works-progress-fill"></div>
+          </div>
+          <div id="worksKeepScrolling" class="works-keep-scrolling">KEEP SCROLLING</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    const WAYPOINTS = [
+      { id: 'hero', label: 'About Hind', year: '', title: 'About Hind', subtitle: '', badge: '', highlights: [], anchor: { x: 576, y: 432 }, zoom: 1.0, bokehAmount: 0, focalRadius: 960 },
+      { id: 'kclas', label: 'KCLAS', year: '2019–2022', title: 'Kumaraguru / Bharathiar Univ.', subtitle: 'Bachelor of Commerce (B.Com)', badge: './assets/badge-kclas.png', highlights: ['3-yr degree in accounting & market systems', '1st class honors; quantitative foundation'], anchor: { x: 522, y: 214 }, zoom: 1.95, bokehAmount: 0.92, focalRadius: 88 },
+      { id: 'growthschool', label: 'GrowthSchool', year: '2022–2024', title: 'GrowthSchool', subtitle: 'Growth Marketing & Product Ops', badge: './assets/badge-gs.png', highlights: ['Shipped 15+ high-velocity CRO landing pages', 'Scaled email nurture workflows to 50k+ users'], anchor: { x: 604, y: 216 }, zoom: 1.95, bokehAmount: 0.92, focalRadius: 88 },
+      { id: 'usdc', label: 'USDC Global', year: '2025', title: 'USDC Global', subtitle: 'Market Research & Business Ops', badge: './assets/badge-usdc.png', highlights: ['Mapped market expansion across 4 global hubs', 'Analyzed 200+ international B2B targets'], anchor: { x: 662, y: 382 }, zoom: 1.95, bokehAmount: 0.92, focalRadius: 96 },
+      { id: 'google-cloud', label: 'Google Cloud', year: '2025–Present', title: 'Google Cloud JAPAC', subtitle: 'Product Marketing & GTM', badge: './assets/badge-gcloud.png', highlights: ['Led C-suite forum influencing $2.4M pipeline', 'Built partner GTM kits scaled across 6 regions'], anchor: { x: 504, y: 394 }, zoom: 1.95, bokehAmount: 0.92, focalRadius: 88 },
+      { id: 'presteege', label: 'Presteege', year: 'Roots – Present', title: 'Presteege (Ooty)', subtitle: 'Retail Merchandising & Roots', badge: './assets/badge-ooty.png', highlights: ['Drove 25% peak-season retail conversion lift', 'Optimized pricing elasticity across 500+ SKUs'], anchor: { x: 576, y: 344 }, zoom: 1.92, bokehAmount: 0.92, focalRadius: 100 }
+    ];
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroSvg = document.getElementById('heroSvg');
+    const bokehLayer = document.getElementById('bokehLayer');
+    const bokehHoleGrad = document.getElementById('bokehHoleGrad');
+    const editorialScrim = document.getElementById('editorialScrim');
+    const timelineFlow = document.getElementById('timelineFlow');
+    const dotRail = document.getElementById('dotRail');
+
+    const chapterEntries = [];
+    WAYPOINTS.forEach((wp, i) => {
+      if (i > 0) {
+        const sec = document.createElement('section');
+        sec.className = 'timeline-section';
+        sec.dataset.index = String(i);
+        sec.innerHTML = `
+          <article class="chapter-entry editorial-text-shadow" data-chapter="${i}">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-date">${wp.year}</div>
+            <div class="chapter-head">
+              <img src="${wp.badge}" alt="${wp.label} sticker" class="sticker-badge" />
+              <h2 class="chapter-title font-heading">${wp.title}</h2>
+            </div>
+            <div class="chapter-sub">${wp.subtitle}</div>
+            <ul class="chapter-bullets">
+              ${wp.highlights.map(line => `<li><span class="dot">•</span><span>${line}</span></li>`).join('')}
+            </ul>
+          </article>`;
+        timelineFlow.appendChild(sec);
+        chapterEntries.push(sec.querySelector('.chapter-entry'));
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rail-dot-btn';
+      btn.setAttribute('aria-label', `Jump to ${wp.label}`);
+      btn.innerHTML = `<span class="rail-dot-tooltip">${wp.label}</span><span class="rail-dot-circle"></span>`;
+      btn.addEventListener('click', () => scrollToWaypoint(i));
+      dotRail.appendChild(btn);
+    });
+
+    function scrollToWaypoint(idx) {
+      const targetY = idx * window.innerHeight;
+      window.scrollTo({ top: targetY, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+    function scrollToWorks() {
+      const worksEl = document.getElementById('worksWrapper');
+      if (!worksEl) return;
+      window.scrollTo({ top: worksEl.offsetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
+    // Append Works circular dot to right-edge Dotted Timeline Indicator
+    {
+      const wBtn = document.createElement('button');
+      wBtn.type = 'button';
+      wBtn.className = 'rail-dot-btn';
+      wBtn.setAttribute('aria-label', 'Jump to Works');
+      wBtn.innerHTML = '<span class="rail-dot-tooltip">Works</span><span class="rail-dot-circle"></span>';
+      wBtn.addEventListener('click', scrollToWorks);
+      dotRail.appendChild(wBtn);
+    }
+    function damp(c, t, l, dt) { return c + (t - c) * (1 - Math.exp(-l * dt)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smoothstep(t) { return t * t * (3 - 2 * t); }
+
+    const leftIrises = document.querySelectorAll('.leftIris');
+    const rightIrises = document.querySelectorAll('.rightIris');
+    const eyeState = { tx: -0.85, ty: 0.04, cx: -0.85, cy: 0.04 };
+
+    window.addEventListener('pointermove', (e) => {
+      const ctm = heroSvg.getScreenCTM();
+      if (!ctm) return;
+      const pt = heroSvg.createSVGPoint();
+      pt.x = e.clientX; pt.y = e.clientY;
+      const svgPt = pt.matrixTransform(ctm.inverse());
+      const dx = svgPt.x - 572.5, dy = svgPt.y - 315;
+      const mag = Math.min(1, Math.hypot(dx, dy) / 240);
+      const angle = Math.atan2(dy, dx);
+      eyeState.tx = Math.cos(angle) * mag;
+      eyeState.ty = Math.sin(angle) * mag;
+    }, { passive: true });
+
+    const cam = { anchorX: 576, anchorY: 432, zoom: 1.0, bokeh: 0, focalR: 960 };
+    let currentWaypointIdx = -1;
+    let lastTime = performance.now();
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const rotationRunway = document.getElementById('rotationRunway');
+    const worksWrapper = document.getElementById('worksWrapper');
+    const worksPanel = document.getElementById('worksPanel');
+    const worksTrack = document.getElementById('worksTrack');
+    const worksProgressFill = document.getElementById('worksProgressFill');
+    const worksKeepScrolling = document.getElementById('worksKeepScrolling');
+    const worksDockTitle = document.getElementById('worksDockTitle');
+    const rotCanvas = document.getElementById('rotCanvas');
+    const rotCtx = rotCanvas.getContext('2d');
+
+    const ROT_FRAME_SRCS = ["./assets/rot/f_01.jpg", "./assets/rot/f_02.jpg", "./assets/rot/f_03.jpg", "./assets/rot/f_04.jpg", "./assets/rot/f_05.jpg", "./assets/rot/f_06.jpg", "./assets/rot/f_07.jpg", "./assets/rot/f_08.jpg", "./assets/rot/f_09.jpg", "./assets/rot/f_10.jpg", "./assets/rot/f_11.jpg", "./assets/rot/f_12.jpg", "./assets/rot/f_13.jpg", "./assets/rot/f_14.jpg", "./assets/rot/f_15.jpg", "./assets/rot/f_16.jpg", "./assets/rot/f_17.jpg", "./assets/rot/f_18.jpg", "./assets/rot/f_19.jpg", "./assets/rot/f_20.jpg", "./assets/rot/f_21.jpg", "./assets/rot/f_22.jpg", "./assets/rot/f_23.jpg", "./assets/rot/f_24.jpg", "./assets/rot/f_25.jpg", "./assets/rot/f_26.jpg", "./assets/rot/f_27.jpg", "./assets/rot/f_28.jpg", "./assets/rot/f_29.jpg", "./assets/rot/f_30.jpg", "./assets/rot/f_31.jpg", "./assets/rot/f_32.jpg", "./assets/rot/f_33.jpg", "./assets/rot/f_34.jpg", "./assets/rot/f_35.jpg", "./assets/rot/f_36.jpg"];
+    const rotImages = ROT_FRAME_SRCS.map((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      return img;
+    });
+    const worksProfileImg = new Image();
+    worksProfileImg.decoding = 'async';
+    worksProfileImg.src = "./assets/works-profile-hd.jpg";
+
+    function resizeRotCanvas() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      rotCanvas.width = Math.round(window.innerWidth * dpr);
+      rotCanvas.height = Math.round(window.innerHeight * dpr);
+      rotCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rotCtx.imageSmoothingEnabled = true;
+      rotCtx.imageSmoothingQuality = 'high';
+    }
+    window.addEventListener('resize', resizeRotCanvas);
+    resizeRotCanvas();
+
+    function drawCoverShifted(img, shiftLeftFrac, alpha) {
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const minScaleW = (W * (W >= 820 ? (1 + 0.30 * shiftLeftFrac) : 1)) / iw;
+      const minScaleH = H / ih;
+      const scale = Math.max(minScaleW, minScaleH);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const desiredDx = (W - dw) / 2 - (W >= 820 ? W * 0.16 * shiftLeftFrac : 0);
+      const dx = Math.max(W - dw, Math.min(0, desiredDx));
+      const dy = (H - dh) / 2;
+      rotCtx.globalAlpha = alpha;
+      rotCtx.drawImage(img, dx, dy, dw, dh);
+      rotCtx.globalAlpha = 1;
+    }
+
+    function drawRotationFrame(rotP, shiftLeftFrac) {
+      const W = window.innerWidth, H = window.innerHeight;
+      rotCtx.clearRect(0, 0, W, H);
+
+      // Continuous fractional frame blending (no discrete angle snaps) + seamless cross-fade to ultra-HD Works portrait
+      const hdBlend = smoothstep(clamp01((rotP - 0.82) / 0.16));
+      if (hdBlend < 1) {
+        const total = rotImages.length - 1;
+        const fIdx = clamp01(rotP) * total;
+        const idxA = Math.min(total, Math.floor(fIdx));
+        const idxB = Math.min(total, idxA + 1);
+        const frac = fIdx - idxA;
+        drawCoverShifted(rotImages[idxA], shiftLeftFrac, 1);
+        if (idxB !== idxA && frac > 0.01) {
+          drawCoverShifted(rotImages[idxB], shiftLeftFrac, frac);
+        }
+      }
+      if (hdBlend > 0) {
+        drawCoverShifted(worksProfileImg, shiftLeftFrac, hdBlend);
+      }
+    }
+
+    function getResumeProgress() {
+      const scrollable = timelineFlow.offsetHeight - window.innerHeight;
+      return scrollable <= 0 ? 0 : clamp01(window.scrollY / scrollable);
+    }
+    function getElementProgress(el) {
+      const rect = el.getBoundingClientRect();
+      const scrollable = el.offsetHeight - window.innerHeight;
+      if (scrollable <= 0) return rect.top <= 0 ? 1 : 0;
+      return clamp01(-rect.top / scrollable);
+    }
+    function getNormalizedScroll() { return getResumeProgress(); }
+
+    const worksState = { rotP: 0, rotVel: 0, panelEnter: 0, trackP: 0 };
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const eyeLambda = reducedMotion ? 100 : 12;
+      eyeState.cx = damp(eyeState.cx, eyeState.tx, eyeLambda, dt);
+      eyeState.cy = damp(eyeState.cy, eyeState.ty, eyeLambda, dt);
+      const lx = (501 + eyeState.cx * 16.5).toFixed(2), ly = (315 + eyeState.cy * 9.5).toFixed(2);
+      const rx = (644 + eyeState.cx * 16.5).toFixed(2), ry = (315 + eyeState.cy * 9.5).toFixed(2);
+      leftIrises.forEach(el => el.setAttribute('transform', `translate(${lx}, ${ly})`));
+      rightIrises.forEach(el => el.setAttribute('transform', `translate(${rx}, ${ry})`));
+
+      const progress = getNormalizedScroll();
+      const segFloat = progress * (WAYPOINTS.length - 1);
+      const idxA = Math.min(WAYPOINTS.length - 1, Math.floor(segFloat));
+      const idxB = Math.min(WAYPOINTS.length - 1, idxA + 1);
+      const localT = smoothstep(segFloat - idxA);
+      const wpA = WAYPOINTS[idxA], wpB = WAYPOINTS[idxB];
+
+      const rawRotP = getElementProgress(rotationRunway);
+      const rawWorksP = getElementProgress(worksWrapper);
+      const pullbackT = smoothstep(clamp01(rawRotP / 0.32));
+      const lambda = reducedMotion ? 100 : 7.0;
+      cam.anchorX = damp(cam.anchorX, lerp(lerp(wpA.anchor.x, wpB.anchor.x, localT), 576, pullbackT), lambda, dt);
+      cam.anchorY = damp(cam.anchorY, lerp(lerp(wpA.anchor.y, wpB.anchor.y, localT), 432, pullbackT), lambda, dt);
+      cam.zoom = damp(cam.zoom, lerp(lerp(wpA.zoom, wpB.zoom, localT), 1.0, pullbackT), lambda, dt);
+      cam.bokeh = damp(cam.bokeh, lerp(lerp(wpA.bokehAmount, wpB.bokehAmount, localT), 0, pullbackT), lambda, dt);
+      cam.focalR = damp(cam.focalR, lerp(lerp(wpA.focalRadius, wpB.focalRadius, localT), 960, pullbackT), lambda, dt);
+
+      const vpAspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const imgAspect = 1152 / 864;
+      const baseW = vpAspect < imgAspect ? 864 * vpAspect : 1152;
+      const baseH = vpAspect < imgAspect ? 864 : 1152 / vpAspect;
+      const vw = baseW / cam.zoom, vh = baseH / cam.zoom;
+
+      const zoomBlend = Math.min(1, Math.max(0, (cam.zoom - 1) / 0.85));
+      const isSplit = window.innerWidth >= 720;
+      const laneFracX = isSplit ? lerp(0.5, 0.28, zoomBlend) : 0.5;
+      const laneFracY = isSplit ? 0.48 : lerp(0.5, 0.34, zoomBlend);
+
+      const vx = Math.max(0, Math.min(1152 - vw, cam.anchorX - vw * laneFracX));
+      const vy = Math.max(0, Math.min(864 - vh, cam.anchorY - vh * laneFracY));
+      heroSvg.setAttribute('viewBox', `${vx.toFixed(2)} ${vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
+
+      bokehLayer.setAttribute('opacity', cam.bokeh.toFixed(3));
+      bokehHoleGrad.setAttribute('cx', cam.anchorX.toFixed(1));
+      bokehHoleGrad.setAttribute('cy', cam.anchorY.toFixed(1));
+      bokehHoleGrad.setAttribute('r', cam.focalR.toFixed(1));
+
+      editorialScrim.style.opacity = Math.min(1, Math.max(0, (segFloat - 0.15) * 1.4)).toFixed(2);
+
+      const nearestIdx = Math.round(segFloat);
+      // 3-Scroll (300vh) Angular 310° Rotation -> Sticky Horizontal Works Panel (340vh)
+      const wLambda = lambda;
+
+      // Also pull static portrait zoom smoothly back to 1.0x during first 25% of rotation so canvas cross-fade is seamless
+      const targetRotP = rawWorksP > 0 ? 1 : rawRotP;
+      const targetPanelEnter = Math.max(clamp01((rawRotP - 0.68) / 0.32), rawWorksP > 0 ? 1 : 0);
+
+      // Critically damped spring for liquid-smooth continuous rotation across fast or slow wheel ticks
+      const omega = reducedMotion ? 80 : 10.5;
+      const f = 1 + 2 * dt * omega;
+      const oo = omega * omega;
+      const hoo = dt * oo;
+      const hhoo = dt * hoo;
+      const detInv = 1 / (f + hhoo);
+      const detX = f * worksState.rotP + dt * worksState.rotVel + hhoo * targetRotP;
+      const detV = worksState.rotVel + hoo * (targetRotP - worksState.rotP);
+      worksState.rotP = clamp01(detX * detInv);
+      worksState.rotVel = detV * detInv;
+      worksState.panelEnter = damp(worksState.panelEnter, targetPanelEnter, wLambda, dt);
+      worksState.trackP = damp(worksState.trackP, rawWorksP, wLambda, dt);
+
+      const inRotationOrWorks = worksState.rotP > 0.004 || rawWorksP > 0;
+      const rotAlpha = smoothstep(clamp01((worksState.rotP - 0.12) / 0.18));
+      rotCanvas.style.opacity = inRotationOrWorks ? rotAlpha.toFixed(3) : '0';
+      if (inRotationOrWorks) {
+        drawRotationFrame(worksState.rotP, smoothstep(worksState.panelEnter));
+      }
+
+      // Fade out resume scrim as we enter rotation/Works
+      const scrimVal = clamp01((segFloat - 0.15) * 1.4) * (1 - clamp01(worksState.rotP * 2.5));
+      editorialScrim.style.opacity = scrimVal.toFixed(3);
+
+      // Dock "Works" title top-left
+      const titleAlpha = clamp01((worksState.rotP - 0.22) / 0.42);
+      worksDockTitle.style.opacity = titleAlpha.toFixed(3);
+      worksDockTitle.style.transform = `translate3d(0, ${((1 - titleAlpha) * 12).toFixed(1)}px, 0)`;
+
+      // Slide dark charcoal Works panel in from right & drive horizontal track + progress bar
+      const slidePct = (1 - clamp01(worksState.panelEnter)) * 100;
+      worksPanel.style.transform = `translate3d(${slidePct.toFixed(2)}%, 0, 0)`;
+
+      const maxShift = Math.max(0, worksTrack.scrollWidth - worksPanel.clientWidth);
+      const shiftPx = clamp01(worksState.trackP) * maxShift;
+      worksTrack.style.transform = `translate3d(${(-shiftPx).toFixed(2)}px, 0, 0)`;
+      worksProgressFill.style.transform = `scaleX(${clamp01(worksState.trackP).toFixed(4)})`;
+      worksKeepScrolling.style.opacity = worksState.trackP > 0.94 ? '0.35' : '0.82';
+
+      // Active dot includes Works stop (index = WAYPOINTS.length)
+      const activeDotIdx = (rawRotP > 0.45 || rawWorksP > 0) ? WAYPOINTS.length : nearestIdx;
+      if (activeDotIdx !== currentWaypointIdx) {
+        currentWaypointIdx = activeDotIdx;
+        Array.from(dotRail.children).forEach((btn, i) => btn.classList.toggle('is-active', i === activeDotIdx));
+        chapterEntries.forEach((entry) => {
+          const idx = Number(entry.dataset.chapter);
+          entry.classList.toggle('is-active', idx === activeDotIdx);
+          entry.style.opacity = idx === activeDotIdx ? '1' : '0.45';
+        });
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const resumeToggleBtn = document.getElementById('resumeToggleBtn');
+    const resumeBackdrop = document.getElementById('resumeBackdrop');
+    const resumeCloseBtn = document.getElementById('resumeCloseBtn');
+    function setResumeOpen(open) {
+      resumeBackdrop.classList.toggle('is-open', open);
+      resumeToggleBtn.classList.toggle('is-open', open);
+      resumeToggleBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    resumeToggleBtn.addEventListener('click', () => setResumeOpen(!resumeBackdrop.classList.contains('is-open')));
+    resumeCloseBtn.addEventListener('click', () => setResumeOpen(false));
+    resumeBackdrop.addEventListener('click', (e) => { if (e.target === resumeBackdrop) setResumeOpen(false); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && resumeBackdrop.classList.contains('is-open')) setResumeOpen(false); });
+
+    requestAnimationFrame(frame);
+  </script>
+  <div class="analog-film-grain" aria-hidden="true"></div>
+</body>
+</html>
